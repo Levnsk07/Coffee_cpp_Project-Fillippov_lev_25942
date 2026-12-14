@@ -19,6 +19,8 @@ public:
     std::vector<Order> getOrders() override;
 
     int makeNewOrder(std::vector<Food> foodList) override;
+
+    int orderStep(int orderID);
 };
 
 

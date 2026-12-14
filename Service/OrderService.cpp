@@ -24,3 +24,28 @@ int OrderService::makeNewOrder(std::vector<Food> foodList) {
 std::vector<Order> OrderService::getOrders() {
     return dao.getOrders();
 }
+
+#include <random>
+
+int getRand(int maxID) {
+    if (maxID <= 0) {
+        return 0; 
+    }
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> dist(0, maxID - 1);
+    return dist(gen);
+}
+
+
+#include <iostream>
+int OrderService::step(){
+  int size = dao.getOrders().size();
+  if(size == 0) return 0;
+  std::cout << size << '\n';
+  size = getRand(size);
+  std::cout << size << '\n';
+
+  dao.orderStep(size);
+  return 1;
+}

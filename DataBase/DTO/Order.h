@@ -39,6 +39,8 @@ public:
     // 2- in progress
     // 3- Done
     void nextStatus() {
+        if(status == 0) {status = 0;
+        return;}
         status++;
         if (status > 3) status = 0;
     }

@@ -1,4 +1,5 @@
 #include "Gui_ray.h"
+#include <iostream>
 
 // #include "raylib.h"
 // #define RAYGUI_IMPLEMENTATION
@@ -115,15 +116,18 @@ int Gui_ray::start() {
 
     InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
     // -----------------------------------------------
-    InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
+    #if !defined(_WIN32) && !defined(_WIN64)
+    //   InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
     SetTargetFPS(60);
 
     std::vector<int> codepoints;
     for (int i = 32; i <= 126; ++i) codepoints.push_back(i);
     for (int i = 0x0400; i <= 0x04FF; ++i) codepoints.push_back(i);
 
-    Font cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20, codepoints.data(), codepoints.size());
+    ///!TIP PROBLEM: in any linux diferent file way to fonts + will it work on windows?
 
+//    Font cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20, codepoints.data(), codepoints.size());
+    Font cyrillicFont = LoadFontEx("/usr/share/fonts/Adwaita/AdwaitaMono-Bold.ttf", 20, codepoints.data(), codepoints.size());
     if (cyrillicFont.texture.id == 0) {
         cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 20, codepoints.data(), codepoints.size());
     }
@@ -137,7 +141,7 @@ int Gui_ray::start() {
 
 
 
-
+    #endif
     // -----------------------------------------------
     SetTargetFPS(60);
 
@@ -172,9 +176,17 @@ int Gui_ray::start() {
             currentScreen = Screen::ADD_ORDER;
             scrollOffset = 0.0f;
         }
+        if(GuiButton({280,55,240,40}, "Step")){
+          std::cout << "step\n";
+          currentScreen = Screen::ORDERS;
+          orderService.step();
+        }
+
 
         if (currentScreen == Screen::MENU) {
             auto foodList = foodService.getFoodList();
+
+            
             std::vector<Column> cols = {
                 { "#", 50 }, { "Name", 300 }, { "Base Price", 130 }, { "Discount", 130 }, { "Final Price", 150 }
             };

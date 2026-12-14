@@ -20,7 +20,7 @@ int main() {
 
 /** TODO
  * - [ ] make SQL BD
- * - [ ] add gui
+ * - [X] add gui
  * - [X] create git repo
  *  - [ ] make dependencies list (like sqlite3-dev)
  * - [X] rewrite main CMakeList.txt

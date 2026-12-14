@@ -21,6 +21,7 @@ private:
 
     std::vector<Order> getOrders();
 
+    int step();
 };
 
 

@@ -1,10 +1,12 @@
 
-add_subdirectory(repo/SQL_repo)
 
 add_library(DAO STATIC
-        DAO.cpp
         DAO.h
+        DAO.cpp
 )
+
+add_subdirectory(repo/StubData)
+#add_subdirectory(repo/SQL_repo)
 
 target_include_directories(DAO PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
