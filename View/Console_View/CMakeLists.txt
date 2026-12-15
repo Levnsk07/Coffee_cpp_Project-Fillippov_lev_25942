@@ -18,7 +18,7 @@ message(STATUS "Starting Build Console View")
 #        ${CMAKE_CURRENT_SOURCE_DIR}
 #        ${CMAKE_CURRENT_SOURCE_DIR}/..
 #)
-#
+
 target_link_libraries(ViewLib PUBLIC DTO)
 target_link_libraries(ViewLib PUBLIC Service)
 

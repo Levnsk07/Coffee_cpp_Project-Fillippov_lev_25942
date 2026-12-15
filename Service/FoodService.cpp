@@ -4,9 +4,11 @@
 
 #include "FoodService.h"
 #include <Food.h>
+#include <iostream>
+#include <ostream>
 #include <vector>
 
 
 std::vector<Food> FoodService::getFoodList() {
-    return dao.getFoodList();
+    return dao->getFoodList();
 }

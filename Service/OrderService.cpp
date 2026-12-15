@@ -18,18 +18,18 @@
 // }
 
 int OrderService::makeNewOrder(std::vector<Food> foodList) {
-    return dao.makeNewOrder(foodList);
+    return dao->makeNewOrder(foodList);
 }
 
 std::vector<Order> OrderService::getOrders() {
-    return dao.getOrders();
+    return dao->getOrders();
 }
 
 #include <random>
 
 int getRand(int maxID) {
     if (maxID <= 0) {
-        return 0; 
+        return 0;
     }
     static std::random_device rd;
     static std::mt19937 gen(rd());
@@ -39,13 +39,15 @@ int getRand(int maxID) {
 
 
 #include <iostream>
-int OrderService::step(){
-  int size = dao.getOrders().size();
-  if(size == 0) return 0;
-  std::cout << size << '\n';
-  size = getRand(size);
-  std::cout << size << '\n';
 
-  dao.orderStep(size);
-  return 1;
+int OrderService::step() {
+    int size = dao->getOrders().size();
+    if (size == 0) return 0;
+    std::cout << size << '\n';
+    size = (dao->getOrders())[getRand(size)].getID();
+    std::cout << size << '\n';
+
+    dao->orderStep(size);
+
+    return 1;
 }

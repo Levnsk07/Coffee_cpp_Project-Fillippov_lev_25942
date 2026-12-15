@@ -6,6 +6,11 @@
 
 class I_View {
 public:
+
+   // I_View() {
+   //     create_view();
+   // }
+
     virtual ~I_View() = default;
     virtual int start() = 0;
 };

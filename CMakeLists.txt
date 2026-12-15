@@ -3,7 +3,6 @@ project(Coffee_cpp_Project_V1)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-
 message(STATUS "Start Building")
 
 add_subdirectory(View)
@@ -15,7 +14,6 @@ add_subdirectory(DataBase/DAO)
 add_executable(Coffee_cpp_Project_V1
         main.cpp
 )
-
 
 target_link_libraries(Coffee_cpp_Project_V1 PRIVATE
         ViewLib DTO Service

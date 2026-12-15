@@ -176,7 +176,7 @@ int Gui_ray::start() {
             currentScreen = Screen::ADD_ORDER;
             scrollOffset = 0.0f;
         }
-        if(GuiButton({280,55,240,40}, "Step")){
+        if(GuiButton({540,55,240,40}, "Step")){
           std::cout << "step\n";
           currentScreen = Screen::ORDERS;
           orderService.step();

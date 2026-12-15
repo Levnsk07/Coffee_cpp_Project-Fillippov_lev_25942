@@ -13,10 +13,10 @@
 
 class OrderService {
 private:
-    DAO dao;
+    std::unique_ptr<DAO> dao;
 
     public:
-    OrderService() = default;
+    OrderService() : dao(create_DB()){}
     int makeNewOrder(std::vector<Food> foodList);
 
     std::vector<Order> getOrders();
