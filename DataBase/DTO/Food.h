@@ -36,6 +36,22 @@ public:
     std::string shortPrint() {
         return name + " " + std::to_string(int(price - (discount / 100.0) * price));
     }
+
+    int getId() const {
+        return ID;
+    }
+
+    std::string getName() const {
+        return name;
+    }
+
+    double getPrice() const {
+        return price;
+    }
+
+    int getDiscount() const {
+        return discount;
+    }
 };
 
 

@@ -25,6 +25,8 @@ private:
 public:
     Order(int id, const std::vector<Food> &foods) : ID(id), foods(foods), status(1) {
     }
+    Order(int id, const std::vector<Food> &foods, int status) : ID(id), foods(foods), status(status) {
+    }
 
     int getStatus() {
         return status;
@@ -38,6 +40,7 @@ public:
     // 1- in Queue
     // 2- in progress
     // 3- Done
+    // 1-> 2 -> 3 -> 0
     void nextStatus() {
         if(status == 0) {status = 0;
         return;}

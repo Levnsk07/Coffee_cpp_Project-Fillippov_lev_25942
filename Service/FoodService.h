@@ -14,14 +14,13 @@
 
 class FoodService {
 private:
-    DAO dao;
-
+    std::unique_ptr<DAO> dao;
 
     public:
-    FoodService() = default;
+    // FoodService() = default;
+
+    FoodService() : dao(create_DB()) {}
     std::vector<Food> getFoodList();
-
-
 };
 
 

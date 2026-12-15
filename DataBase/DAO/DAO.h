@@ -1,27 +1,27 @@
-
-
 #ifndef COFFEE_CPP_PROJECT_V1_DAO_H
 #define COFFEE_CPP_PROJECT_V1_DAO_H
 
-#include "I_DataBase.h"
 #include <vector>
-#include "Food.h"
-#include "Order.h"
+#include "I_DataBase.h"
+#include <memory>
 
-class DAO : public I_DataBase{
-
+class DAO {
+private:
+    // static I_DataBase& getRepo();
 
 public:
-    ~DAO() override = default;
 
-    std::vector<Food> getFoodList() override;
+    // DAO() = delete; // Запрещаем создание экземпляров фасада
 
-    std::vector<Order> getOrders() override;
+virtual ~DAO() = default;
+    virtual std::vector<Food> getFoodList() = 0;
+    virtual std::vector<Order> getOrders() = 0;
+    virtual int makeNewOrder(std::vector<Food> foodList)=0;
+    virtual int orderStep(int ID) = 0;
 
-    int makeNewOrder(std::vector<Food> foodList) override;
-
-    int orderStep(int orderID);
 };
+
+std::unique_ptr<DAO> create_DB();
 
 
 #endif //COFFEE_CPP_PROJECT_V1_DAO_H
