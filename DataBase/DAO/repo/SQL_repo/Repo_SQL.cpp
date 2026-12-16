@@ -2,6 +2,8 @@
 #include <stdexcept>
 #include <filesystem>
 #include <system_error>
+#include <iterator>
+#include  <vector>
 
 Repo_SQL::Repo_SQL(const std::string& dbPath) : dbPath_(dbPath) {
     if (sqlite3_open(dbPath_.c_str(), &db_) != SQLITE_OK) {

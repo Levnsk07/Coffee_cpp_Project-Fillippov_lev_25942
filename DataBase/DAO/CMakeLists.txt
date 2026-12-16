@@ -9,6 +9,10 @@ target_include_directories(DAO PUBLIC
 
 message(STATUS "Starting Build DAO")
 
+target_link_libraries(DAO PUBLIC DTO)
+
+
+
 #add_subdirectory(repo/StubData)
 add_subdirectory(repo/SQL_repo)
 
@@ -18,6 +22,7 @@ add_subdirectory(repo/SQL_repo)
 #target_link_libraries(DAO INTERFACE repo_lib)
 
 message(STATUS "Done Build DAO")
+
 
 
 

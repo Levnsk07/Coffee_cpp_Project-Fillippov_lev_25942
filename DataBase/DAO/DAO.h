@@ -4,6 +4,9 @@
 #include <vector>
 #include <memory>
 
+#include "Food.h"
+#include "Order.h"
+
 class DAO {
 private:
 
