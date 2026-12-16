@@ -2,16 +2,13 @@
 #define COFFEE_CPP_PROJECT_V1_DAO_H
 
 #include <vector>
-#include "I_DataBase.h"
 #include <memory>
 
 class DAO {
 private:
-    // static I_DataBase& getRepo();
 
 public:
 
-    // DAO() = delete; // Запрещаем создание экземпляров фасада
 
 virtual ~DAO() = default;
     virtual std::vector<Food> getFoodList() = 0;
