@@ -117,30 +117,27 @@ int Gui_ray::start() {
     InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
     // -----------------------------------------------
     #if !defined(_WIN32) && !defined(_WIN64)
-    //   InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
-    SetTargetFPS(60);
+        //   InitWindow(screenWidth, screenHeight, "Coffee Shop Manager (raygui)");
+        SetTargetFPS(60);
 
-    std::vector<int> codepoints;
-    for (int i = 32; i <= 126; ++i) codepoints.push_back(i);
-    for (int i = 0x0400; i <= 0x04FF; ++i) codepoints.push_back(i);
+        std::vector<int> codepoints;
+        for (int i = 32; i <= 126; ++i) codepoints.push_back(i);
+        for (int i = 0x0400; i <= 0x04FF; ++i) codepoints.push_back(i);
 
-    ///!TIP PROBLEM: in any linux diferent file way to fonts + will it work on windows?
+        ///!TIP PROBLEM: in any linux diferent file way to fonts + will it work on windows?
 
-//    Font cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20, codepoints.data(), codepoints.size());
-    Font cyrillicFont = LoadFontEx("/usr/share/fonts/Adwaita/AdwaitaMono-Bold.ttf", 20, codepoints.data(), codepoints.size());
-    if (cyrillicFont.texture.id == 0) {
-        cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 20, codepoints.data(), codepoints.size());
-    }
+    //    Font cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20, codepoints.data(), codepoints.size());
+        Font cyrillicFont = LoadFontEx("/usr/share/fonts/Adwaita/AdwaitaMono-Bold.ttf", 20, codepoints.data(), codepoints.size());
+        if (cyrillicFont.texture.id == 0) {
+            cyrillicFont = LoadFontEx("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 20, codepoints.data(), codepoints.size());
+        }
 
-    if (cyrillicFont.texture.id != 0) {
-        SetTextureFilter(cyrillicFont.texture, TEXTURE_FILTER_BILINEAR);
-        GuiSetFont(cyrillicFont);
-    }
+        if (cyrillicFont.texture.id != 0) {
+            SetTextureFilter(cyrillicFont.texture, TEXTURE_FILTER_BILINEAR);
+            GuiSetFont(cyrillicFont);
+        }
 
-    GuiSetStyle(DEFAULT, TEXT_SIZE, 18);
-
-
-
+        GuiSetStyle(DEFAULT, TEXT_SIZE, 18);
     #endif
     // -----------------------------------------------
     SetTargetFPS(60);
