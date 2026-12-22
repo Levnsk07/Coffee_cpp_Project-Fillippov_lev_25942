@@ -20,7 +20,7 @@ Initialize the SQLite3 database (base.db) in the working directory before runnin
 sqlite3 base.db < createBD.sql
 ```
 >[!Warning]
-> DB file must be in the same dir, where program is starting 
+> DB file must be in the same dir, where program is executing
 
 ## Class Relationships (Default Setup: Gui_ray + Repo_SQL)
 
