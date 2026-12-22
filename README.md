@@ -25,7 +25,6 @@ sqlite3 base.db < createBD.sql
 ## Class Relationships (Default Setup: Gui_ray + Repo_SQL)
 
 ![diagram.svg](Docs/diagram.svg)
-<img src="Docs/diagram.svg" alt="diagram" width="600">
 
 • View (I_View → Gui_ray): Renders UI via Raylib/Raygui and delegates actions to services (replaceable with Console_view).
 • Service (FoodService, OrderService): Handles business logic and coordinates data flow.
