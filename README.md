@@ -26,7 +26,7 @@ sqlite3 base.db < createBD.sql
 
 ![diagram.svg](Docs/diagram.svg)
 
-• View (I_View → Gui_ray): Renders UI via Raylib/Raygui and delegates actions to services (replaceable with Console_view).
-• Service (FoodService, OrderService): Handles business logic and coordinates data flow.
-• DAO (I_DataBase → Repo_SQL): Singleton SQLite3 repository executing SQL queries (replaceable with Stub_Data).
-• DTO (Food, Order): Data models passed across all layers.
+- View (I_View → Gui_ray): Renders UI via Raylib/Raygui and delegates actions to services (replaceable with Console_view).
+- Service (FoodService, OrderService): Handles business logic and coordinates data flow.
+- DAO (I_DataBase → Repo_SQL): Singleton SQLite3 repository executing SQL queries (replaceable with Stub_Data).
+- DTO (Food, Order): Data models passed across all layers.
